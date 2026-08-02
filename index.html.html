@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uzair — Customer Support &amp; Access Recovery Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D1420;
+    --bg-panel:#141D2C;
+    --bg-panel-2:#182338;
+    --text:#E9EDF3;
+    --text-dim:#8C97AC;
+    --accent:#2FBF8F;
+    --accent-soft:rgba(47,191,143,0.12);
+    --amber:#E8A33D;
+    --border:#26334A;
+    --mono:'IBM Plex Mono', monospace;
+    --body:'IBM Plex Sans', sans-serif;
+    --display:'Space Grotesk', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
+
+  #net{position:fixed; inset:0; z-index:-1; width:100%; height:100%; opacity:.85;}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 28px; max-width:920px; margin:0 auto;
+    font-family:var(--mono); font-size:13px; letter-spacing:.04em; color:var(--text-dim);
+  }
+  .nav .brand{color:var(--text); font-weight:600;}
+  .nav .dot{color:var(--accent);}
+  .nav .status{
+    display:flex; align-items:center; gap:8px;
+  }
+  .pulse{
+    width:7px; height:7px; border-radius:50%; background:var(--accent);
+    box-shadow:0 0 0 0 rgba(47,191,143,.6);
+    animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(47,191,143,.55);}
+    70%{box-shadow:0 0 0 8px rgba(47,191,143,0);}
+    100%{box-shadow:0 0 0 0 rgba(47,191,143,0);}
+  }
+
+  /* ---------- Hero / scan panel ---------- */
+  .hero{padding:20px 0 60px;}
+  .scan-frame{
+    position:relative;
+    background:linear-gradient(180deg, var(--bg-panel) 0%, var(--bg-panel-2) 100%);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:48px 40px;
+    overflow:hidden;
+  }
+  .corner{
+    position:absolute; width:22px; height:22px; border-color:var(--accent); opacity:.9;
+  }
+  .corner.tl{top:14px; left:14px; border-top:2px solid var(--accent); border-left:2px solid var(--accent); border-radius:4px 0 0 0;}
+  .corner.tr{top:14px; right:14px; border-top:2px solid var(--accent); border-right:2px solid var(--accent); border-radius:0 4px 0 0;}
+  .corner.bl{bottom:14px; left:14px; border-bottom:2px solid var(--accent); border-left:2px solid var(--accent); border-radius:0 0 0 4px;}
+  .corner.br{bottom:14px; right:14px; border-bottom:2px solid var(--accent); border-right:2px solid var(--accent); border-radius:0 0 4px 0;}
+
+  .scanline{
+    position:absolute; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, transparent, var(--accent) 20%, var(--accent) 80%, transparent);
+    box-shadow:0 0 12px 2px var(--accent-soft);
+    top:0;
+    animation:sweep 2.6s ease-in-out 1;
+    opacity:.9;
+  }
+  @keyframes sweep{
+    0%{top:6%; opacity:0;}
+    8%{opacity:1;}
+    92%{opacity:1;}
+    100%{top:94%; opacity:0;}
+  }
+
+  .scan-tag{
+    font-family:var(--mono); font-size:12px; letter-spacing:.08em; color:var(--text-dim);
+    display:flex; align-items:center; gap:10px; margin-bottom:26px;
+  }
+  .scan-tag .badge{
+    font-family:var(--mono); font-size:11px; color:var(--accent);
+    border:1px solid rgba(47,191,143,.4); background:var(--accent-soft);
+    padding:3px 9px; border-radius:20px;
+    opacity:0; transform:translateY(4px);
+    animation:reveal .5s ease forwards; animation-delay:2.5s;
+  }
+  @keyframes reveal{ to{opacity:1; transform:translateY(0);} }
+
+  h1.name{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(40px, 8vw, 64px);
+    margin:0 0 6px; letter-spacing:-.01em;
+  }
+  .role{
+    font-family:var(--display); font-weight:500; font-size:19px; color:var(--accent);
+    margin:0 0 20px;
+  }
+  .summary{
+    max-width:60ch; color:var(--text-dim); font-size:16px; margin:0 0 28px;
+  }
+  .readout{
+    font-family:var(--mono); font-size:12.5px; color:var(--text-dim);
+    display:flex; flex-wrap:wrap; gap:6px 18px;
+    border-top:1px dashed var(--border); padding-top:18px;
+  }
+  .readout span b{color:var(--text); font-weight:500;}
+
+  /* ---------- Stats ---------- */
+  .stats{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:14px;
+    margin:36px 0 56px;
+  }
+  .stat{
+    background:var(--bg-panel); border:1px solid var(--border); border-radius:10px;
+    padding:20px 14px; text-align:center;
+  }
+  .stat .val{
+    font-family:var(--mono); font-weight:600; font-size:26px; color:var(--accent);
+  }
+  .stat .lbl{
+    font-size:12px; color:var(--text-dim); margin-top:6px; letter-spacing:.02em;
+  }
+
+  /* ---------- Section heading ---------- */
+  .section{margin:0 0 56px;}
+  .section-head{
+    display:flex; align-items:baseline; gap:12px; margin-bottom:20px;
+  }
+  .file-no{
+    font-family:var(--mono); font-size:13px; color:var(--accent);
+    border:1px solid rgba(47,191,143,.35); padding:2px 8px; border-radius:5px;
+  }
+  .section h2{
+    font-family:var(--display); font-size:22px; font-weight:600; margin:0;
+  }
+  .section .sub{
+    font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-left:auto;
+  }
+
+  .card{
+    background:var(--bg-panel); border:1px solid var(--border); border-radius:12px;
+    padding:26px 28px;
+  }
+  .card.current{border-color:rgba(47,191,143,.45);}
+  .card ul{margin:0; padding-left:20px; color:var(--text-dim);}
+  .card li{margin-bottom:10px;}
+  .card li:last-child{margin-bottom:0;}
+  .card li b{color:var(--text); font-weight:500;}
+  .tagline{
+    font-family:var(--mono); font-size:12px; color:var(--text-dim);
+    margin-top:16px; padding-top:14px; border-top:1px dashed var(--border);
+  }
+  .tagline .live{color:var(--accent);}
+
+  /* ---------- Skills ---------- */
+  .tags{display:flex; flex-wrap:wrap; gap:10px;}
+  .tag{
+    font-family:var(--mono); font-size:12.5px; color:var(--text);
+    background:var(--bg-panel); border:1px solid var(--border);
+    padding:8px 14px; border-radius:20px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--border); padding:36px 0 50px;
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px;
+    color:var(--text-dim); font-size:14px;
+  }
+  footer .cta{
+    font-family:var(--mono); font-size:12px; color:var(--accent);
+  }
+  footer a.mail{
+    color:var(--text); text-decoration:none; border-bottom:1px solid var(--border);
+  }
+  footer a.mail:hover{border-color:var(--accent); color:var(--accent);}
+
+  @media (max-width:640px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .scan-frame{padding:34px 22px;}
+    .section .sub{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .scanline, .pulse, .scan-tag .badge{animation:none !important; opacity:1;}
+  }
+
+  /* ---------- bidirectional reveal ---------- */
+  .rv{opacity:0; transform:translateY(24px); transition:opacity .65s cubic-bezier(.16,.84,.44,1), transform .65s cubic-bezier(.16,.84,.44,1);}
+  .rv.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- extra motion ---------- */
+  .corner{animation:cornerGlow 3.2s ease-in-out infinite;}
+  .corner.tr{animation-delay:.2s;} .corner.bl{animation-delay:.4s;} .corner.br{animation-delay:.6s;}
+  @keyframes cornerGlow{
+    0%,100%{opacity:.6;} 50%{opacity:1; filter:drop-shadow(0 0 4px var(--accent-soft));}
+  }
+
+  .card{transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;}
+  .card:hover{transform:translateY(-4px); border-color:rgba(47,191,143,.4); box-shadow:0 14px 30px rgba(0,0,0,.35);}
+
+  .section-head{position:relative;}
+  .section-head::after{
+    content:''; position:absolute; bottom:-10px; left:0; height:1px; width:0;
+    background:var(--border); transition:width .8s cubic-bezier(.16,.84,.44,1);
+  }
+  .section.in .section-head::after{width:100%;}
+
+  .tag{transition:transform .25s ease, border-color .25s ease, color .25s ease;}
+  .tag:hover{transform:translateY(-3px); border-color:var(--accent); color:var(--accent);}
+
+  @media (prefers-reduced-motion: reduce){
+    .rv{opacity:1; transform:none; transition:none;}
+    .corner{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+  <canvas id="net"></canvas>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="scan-frame">
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+        <div class="scanline"></div>
+
+        <div class="scan-tag">VERIFICATION PANEL <span class="badge">✓ MATCH CONFIRMED</span></div>
+
+        <h1 class="name">Uzair Shah Khan</h1>
+        <p class="role">Access &amp; Fraud Recovery Specialist · <b>Trainer</b> · Customer Support Specialist</p>
+        <p class="summary">I stop account takeovers before they happen. At Revolut, I verify real customers against KYC data in real time, telling legitimate account holders apart from fraudsters trying to break in — built on three years of high-volume customer support and a track record training new hires to do the same job well.</p>
+
+        <div class="readout">
+          <span>CURRENT: <b>Access Recovery Specialist, Revolut</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats rv">
+      <div class="stat"><div class="val" data-target="100" data-suffix="%">0%</div><div class="lbl">SLA Adherence</div></div>
+      <div class="stat"><div class="val" data-target="100" data-suffix="%">0%</div><div class="lbl">CSAT Score</div></div>
+      <div class="stat"><div class="val" data-target="90" data-suffix="%">0%</div><div class="lbl">First-Contact Resolution</div></div>
+      <div class="stat"><div class="val" data-target="50" data-suffix="+">0+</div><div class="lbl">Trainees Mentored</div></div>
+    </section>
+
+    <section class="section rv">
+      <div class="section-head">
+        <span class="file-no">CASE 01</span>
+        <h2>Access &amp; Fraud Recovery — Revolut</h2>
+        <span class="sub">JUNE 2026 – PRESENT</span>
+      </div>
+      <div class="card current">
+        <ul>
+          <li>Reviews live images and video submitted by account holders and cross-checks them against <b>KYC records</b> to confirm identity.</li>
+          <li>Distinguishes legitimate account holders from fraudsters attempting unauthorized access, protecting accounts from takeover.</li>
+          <li>Brings a verification and risk mindset that complements traditional support — relevant to trust &amp; safety, identity verification, and account security work.</li>
+        </ul>
+        <div class="tagline">STATUS: <span class="live">● ACTIVE ROLE</span></div>
+      </div>
+    </section>
+
+    <section class="section rv">
+      <div class="section-head">
+        <span class="file-no">CASE 02</span>
+        <h2>Training &amp; Mentorship — Amazon</h2>
+        <span class="sub">ONBOARDING · COACHING</span>
+      </div>
+      <div class="card">
+        <ul>
+          <li>Promoted into a <b>trainer</b> role after 1.5 years on the floor, responsible for onboarding and coaching new hires.</li>
+          <li>Mentored <b>50+ trainees</b> on call handling technique, tone, and resolution accuracy — getting new hires to target faster.</li>
+          <li>Comfortable writing structured onboarding material and giving direct, actionable feedback — skills that carry straight into documentation and SOP work for clients.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section rv">
+      <div class="section-head">
+        <span class="file-no">CASE 03</span>
+        <h2>Customer Support — Amazon</h2>
+        <span class="sub">1.5 YRS · US MARKET</span>
+      </div>
+      <div class="card">
+        <ul>
+          <li>Handled <b>70–80 live calls per day</b> from US-based customers, sustaining a <b>100% CSAT</b> score across the role.</li>
+          <li>Closed <b>90% of issues on first contact</b> — the kind of consistency built on repetition, not a one-off good week.</li>
+          <li>Promoted from associate to trainer on the strength of performance and communication.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section rv">
+      <div class="section-head">
+        <h2>Core Skills</h2>
+      </div>
+      <div class="tags">
+        <span class="tag">Live voice support (US)</span>
+        <span class="tag">De-escalation</span>
+        <span class="tag">New hire training</span>
+        <span class="tag">Coaching &amp; feedback</span>
+        <span class="tag">KYC identity verification</span>
+        <span class="tag">Fraud / access risk review</span>
+        <span class="tag">Cross-cultural communication</span>
+      </div>
+    </section>
+
+    <footer class="rv">
+      <div>
+        <div class="cta">LET'S WORK TOGETHER</div>
+        <div>
+          <a class="mail" href="mailto:uzairshahkhan98@gmail.com">uzairshahkhan98@gmail.com</a><br>
+          <a class="mail" href="https://www.linkedin.com/in/uzairshahkhan001/" target="_blank" rel="noopener">linkedin.com/in/uzairshahkhan001</a>
+        </div>
+      </div>
+      <div>© 2026 Uzair Shah Khan. Built for customer support &amp; trust &amp; safety roles.</div>
+    </footer>
+  </div>
+
+<script>
+(function(){
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- live verification-network background ---- */
+  const canvas = document.getElementById('net');
+  if(canvas && !reduced){
+    const ctx = canvas.getContext('2d');
+    let W, H, nodes;
+    function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = document.documentElement.scrollHeight; }
+    function initNodes(){
+      const count = Math.min(120, Math.floor((W*H)/16000));
+      nodes = Array.from({length:count}, ()=>({
+        x: Math.random()*W, y: Math.random()*H,
+        vx:(Math.random()-.5)*0.25, vy:(Math.random()-.5)*0.25
+      }));
+    }
+    resize(); initNodes();
+    window.addEventListener('resize', ()=>{ resize(); initNodes(); });
+
+    function step(){
+      ctx.clearRect(0,0,W,H);
+      for(const n of nodes){
+        n.x += n.vx; n.y += n.vy;
+        if(n.x<0||n.x>W) n.vx*=-1;
+        if(n.y<0||n.y>H) n.vy*=-1;
+      }
+      for(let i=0;i<nodes.length;i++){
+        for(let j=i+1;j<nodes.length;j++){
+          const a=nodes[i], b=nodes[j];
+          const dx=a.x-b.x, dy=a.y-b.y;
+          const dist = Math.sqrt(dx*dx+dy*dy);
+          if(dist < 160){
+            ctx.strokeStyle = `rgba(47,191,143,${(1-dist/160)*0.4})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+          }
+        }
+      }
+      for(const n of nodes){
+        ctx.fillStyle = 'rgba(47,191,143,0.85)';
+        ctx.beginPath(); ctx.arc(n.x,n.y,2,0,Math.PI*2); ctx.fill();
+      }
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      const el = e.target;
+      if(e.isIntersecting){
+        el.style.transitionDelay = el.dataset.delay || '0s';
+        el.classList.add('in');
+      } else {
+        el.style.transitionDelay = '0s';
+        el.classList.remove('in');
+      }
+    });
+  }, { threshold: 0, rootMargin: '-8% 0px -8% 0px' });
+
+  document.querySelectorAll('.rv').forEach((el,i)=>{
+    el.dataset.delay = (i % 5) * 0.06 + 's';
+    io.observe(el);
+  });
+
+  function animateStat(el){
+    const target = parseInt(el.getAttribute('data-target'),10);
+    const suffix = el.getAttribute('data-suffix') || '';
+    if(reduced || isNaN(target)){ el.textContent = target + suffix; return; }
+    if(el._running) return;
+    el._running = true;
+    let start = null; const dur = 1000;
+    function frame(ts){
+      if(!start) start = ts;
+      const p = Math.min((ts-start)/dur,1);
+      el.textContent = Math.floor(p*target) + suffix;
+      if(p<1) requestAnimationFrame(frame);
+      else { el.textContent = target + suffix; el._running = false; }
+    }
+    requestAnimationFrame(frame);
+  }
+  const statIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ animateStat(e.target); }
+      else { e.target.textContent = '0' + (e.target.getAttribute('data-suffix')||''); }
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.stat .val[data-target]').forEach(el=>statIO.observe(el));
+})();
+</script>
+</body>
+</html>
